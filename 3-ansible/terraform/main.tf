@@ -3,7 +3,7 @@ resource "proxmox_virtual_environment_container" "container" {
   node_name = "asterix"
 # el VMID debe ser unico en el cluster.
 # si lo dejo comentado coge el primero libre.
-#  vm_id     = 3501
+#  vm_id     = 3505
 
   pool_id         = "ISI-terraform"
 

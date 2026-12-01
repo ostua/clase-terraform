@@ -5,19 +5,15 @@ resource "proxmox_virtual_environment_vm" "vm2" {
 
   pool_id = "ISI-terraform"
   node_name = "asterix"
+ 
+  migrate   = true         # Fuerza la migración en caliente/frío en lugar de destruir la VM
+
 # el VMID debe ser unico en el cluster.
 # si lo dejo comentado coge el primero libre.
-#  vm_id     = 3999
+# vm_id     = 3503
 
-  started = true
-  stop_on_destroy = true
-
-  timeout_create = 60
-  timeout_migrate  = 60
-  timeout_reboot = 60
-  timeout_shutdown_vm = 60
-  timeout_start_vm = 60
-  timeout_stop_vm = 60
+  started = false         # No arranca la VM tras la creación
+  stop_on_destroy = true  # Detiene la VM al destruirla
 
   cpu {
     cores = 1
@@ -36,7 +32,6 @@ resource "proxmox_virtual_environment_vm" "vm2" {
   }
 
   cdrom {
-    enabled = true
     file_id = "nfs-coria:iso/ostua-debian-13.1.0-amd64-netinst.iso"
     interface    = "ide0"
   }
@@ -44,5 +39,4 @@ resource "proxmox_virtual_environment_vm" "vm2" {
   network_device {
     bridge = "vmbr0"
   }
-
 }

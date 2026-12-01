@@ -5,19 +5,23 @@ resource "proxmox_virtual_environment_vm" "vm1" {
 
   pool_id = "ISI-terraform"
   node_name = "asterix"
+  
+  migrate   = true         # Fuerza la migración en caliente/frío en lugar de destruir la VM
+
 # el VMID debe ser unico en el cluster.
 # si lo dejo comentado coge el primero libre.
-#  vm_id     = 3998
- 
-  stop_on_destroy = true
+# vm_id     = 3502
+
+  started = false         # No arranca la VM tras la creación
+  stop_on_destroy = true  # Detiene la VM al destruirla
 
   cpu {
-    cores = 2
+    cores = 1
   }
 
   memory {
-    dedicated = 2048
-    floating = 2048
+    dedicated = 1024
+    floating = 512
   }
 
   disk {
@@ -28,8 +32,7 @@ resource "proxmox_virtual_environment_vm" "vm1" {
   }
 
   cdrom {
-    enabled = true
-    file_id = "nfs-coria:iso/ostua-ubuntu-24.04.3-live-server-amd64.iso"
+    file_id = "nfs-coria:iso/ostua-ubuntu-24.04.4-live-server-amd64.iso"
     interface    = "ide0"
   }
 
