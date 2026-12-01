@@ -13,7 +13,7 @@ resource "proxmox_virtual_environment_container" "container" {
   }
 
   initialization {
-    hostname    = "lxc-ansible"
+    hostname    = "lxc-ostua"
 
     ip_config {
       ipv4 {
